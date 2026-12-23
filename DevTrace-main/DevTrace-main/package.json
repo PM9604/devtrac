@@ -1,0 +1,33 @@
+{
+  "name": "devtrace",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.js",
+    "dev": "concurrently -k -n api,web \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "local": "npm run setup && node scripts/local.js",
+    "test": "npm test -w backend && npm test -w frontend",
+    "build": "npm run build -w frontend",
+    "start": "npm start -w backend",
+    "test:browser": "node scripts/browser.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright-core": "^1.56.0",
+    "prettier": "^3.6.2"
+  },
+  "overrides": {
+    "mongodb-memory-server-core": {
+      "mongodb": "7.9.1"
+    },
+    "minimatch": "11.0.19",
+    "glob": "15.0.9"
+  }
+}

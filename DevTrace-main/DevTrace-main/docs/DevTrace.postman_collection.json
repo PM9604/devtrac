@@ -1,0 +1,1420 @@
+{
+  "info": {
+    "name": "DevTrace API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Use only a disposable test account. Set local variables name, email, projectName, password and newPassword before running. The cleanup folder deletes the created project and rotates the password."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api",
+      "type": "string"
+    },
+    {
+      "key": "name",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "projectName",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "newPassword",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "graphRevision",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "projectId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "serviceId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "targetId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "dependencyId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "incidentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "notificationId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Evaluation on disposable account",
+      "item": [
+        {
+          "name": "Health",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/health"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{name}}\",\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Profile",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/me"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List projects",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Create project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{projectName}}\",\n  \"description\": \"Postman evaluation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Project snapshot",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Edit project",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Mapping exercise\",\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add client",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Client\",\n  \"type\": \"Frontend\",\n  \"environment\": \"Development\",\n  \"technologies\": [\n    \"React\"\n  ],\n  \"ownerLabel\": \"Web\",\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}",
+                  "if(d) pm.collectionVariables.set(\"serviceId\",d.services.slice(-1)[0]._id)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add API",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"API\",\n  \"type\": \"API\",\n  \"environment\": \"Development\",\n  \"technologies\": [\n    \"Node.js\"\n  ],\n  \"ownerLabel\": \"Web\",\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}",
+                  "if(d) pm.collectionVariables.set(\"targetId\",d.services.slice(-1)[0]._id)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Service list",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services?page=1&limit=10&sort=name"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Service details",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services/{{serviceId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Update service",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services/{{serviceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Operational\",\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Add dependency",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/dependencies",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"sourceServiceId\": \"{{serviceId}}\",\n  \"targetServiceId\": \"{{targetId}}\",\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}",
+                  "if(d) pm.collectionVariables.set(\"dependencyId\",d.dependencies.slice(-1)[0]._id)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Full graph",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/graph"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Layout",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/graph/positions",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"positions\": [\n    {\n      \"serviceId\": \"{{serviceId}}\",\n      \"x\": 0,\n      \"y\": 0\n    }\n  ],\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Cycles",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/cycles"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Impact",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/impact/{{targetId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Simulate",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/simulations",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"serviceId\": \"{{targetId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Service analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services/{{targetId}}/analytics"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Open incident",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\",\n  \"serviceId\": \"{{targetId}}\",\n  \"title\": \"Evaluation report\",\n  \"reason\": \"Manual test\",\n  \"severity\": \"Warning\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}",
+                  "if(d) pm.collectionVariables.set(\"incidentId\",d._id)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "List incidents",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/incidents?projectId={{projectId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Incident timeline",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/incidents/{{incidentId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Acknowledge",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/acknowledge",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Resolve",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/incidents/{{incidentId}}/resolve",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"resolutionNotes\": \"Evaluation complete\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "overview",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dashboard/overview?projectId={{projectId}}&range=7d"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "analytics",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dashboard/analytics?projectId={{projectId}}&range=7d"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/dashboard/activity?projectId={{projectId}}&range=7d"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Notifications",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/notifications?projectId={{projectId}}"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}",
+                  "if(d?.items.length) pm.collectionVariables.set(\"notificationId\",d.items[0]._id)"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read one",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/notifications/{{notificationId}}/read",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Read all",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/notifications/read-all",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectId\": \"{{projectId}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/settings"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change theme",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/settings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"theme\": \"dark\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Destructive cleanup and session actions",
+      "item": [
+        {
+          "name": "Delete edge",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/dependencies/{{dependencyId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete service",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}/services/{{serviceId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Delete project",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{projectId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"graphRevision\": {{graphRevision}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Change password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/password",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"{{password}}\",\n  \"password\": \"{{newPassword}}\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "X-DevTrace",
+                "value": "1"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/auth/logout",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Request succeeded\", () => pm.expect(pm.response.code).to.be.within(200,299))",
+                  "const d = pm.response.json().data",
+                  "if (d?.services && Array.isArray(d.services) && d._id) {pm.collectionVariables.set(\"projectId\",d._id); pm.collectionVariables.set(\"graphRevision\",d.graphRevision)}"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

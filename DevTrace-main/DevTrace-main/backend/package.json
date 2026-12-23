@@ -1,0 +1,27 @@
+{
+  "name": "devtrace-api",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "jest --runInBand --testTimeout=120000"
+  },
+  "dependencies": {
+    "bcrypt": "^6",
+    "cors": "^2.8.5",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8",
+    "express-validator": "^7",
+    "helmet": "^8",
+    "jsonwebtoken": "^9",
+    "mongoose": "^9"
+  },
+  "devDependencies": {
+    "jest": "^30",
+    "mongodb-memory-server-core": "^11",
+    "supertest": "^7"
+  }
+}

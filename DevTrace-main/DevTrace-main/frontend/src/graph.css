@@ -1,0 +1,200 @@
+.canvas {
+  height: clamp(420px, 57vh, 760px);
+  background: var(--bg);
+}
+.canvas .react-flow {
+  --xy-controls-button-background-color: var(--panel);
+  --xy-controls-button-color: var(--text);
+  --xy-controls-button-border-color: var(--line);
+  --xy-controls-button-background-color-hover: var(--surface);
+}
+.canvas .react-flow__controls button {
+  width: 31px;
+  height: 31px;
+  min-height: 0;
+  border-radius: 0;
+}
+.node {
+  width: 220px;
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1.6px solid var(--dots);
+  padding: 14px;
+  box-shadow: 0 4px 14px #02081918;
+  color: var(--muted);
+}
+.node:has(.role) {
+  border-color: currentColor;
+}
+.node .react-flow__handle {
+  height: 11px;
+  width: 11px;
+  background: #539aff;
+  border: 2px solid var(--panel);
+}
+.node .serviceName {
+  font-size: 16px;
+}
+.node .role,
+.nodeMeta {
+  font-size: 13px;
+}
+.nodeMeta:has(span) {
+  font-size: 11px;
+}
+.node .serviceName > span:last-child {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.nodeMeta,
+.role,
+.nodeMeta span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.nodeMeta {
+  margin-top: 8px;
+}
+.nodeMeta span {
+  margin-left: auto;
+  color: var(--amber);
+}
+.nodeMeta svg.lucide,
+.role svg.lucide {
+  width: 14px;
+  height: 14px;
+}
+.role {
+  font-weight: 600;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.node > .role {
+  margin-top: 6px;
+}
+.failed {
+  color: var(--red);
+}
+.direct {
+  color: var(--amber);
+}
+.indirect {
+  color: var(--purple);
+}
+.dependency {
+  color: var(--amber);
+}
+.both {
+  color: var(--success);
+}
+.unaffected {
+  color: var(--muted);
+}
+.source {
+  color: var(--blue);
+}
+.dependent {
+  color: var(--purple);
+}
+.node.source,
+.node.failed {
+  background: color-mix(in srgb, currentColor 13%, var(--panel));
+  box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 19%, transparent);
+}
+.node.cycle {
+  outline: 2px dashed #f59e0b;
+  outline-offset: 3px;
+}
+.node.inPath {
+  box-shadow: 0 0 0 4px #4793ff7a;
+}
+.toolbar,
+.segmented {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.toolbar,
+.graphKey,
+.preview {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.graphKey {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.preview {
+  font-size: 13px;
+  color: var(--blue);
+  background: var(--dim);
+}
+.toolbar select {
+  width: min(230px, 100%);
+}
+.segmented {
+  margin-left: auto;
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 4px;
+  gap: 3px;
+}
+.segmented button {
+  background: transparent;
+  color: var(--muted);
+  min-height: 30px;
+  padding: 6px 11px;
+  border: none;
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--surface);
+  color: var(--text);
+}
+.scores {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.scores > div {
+  padding: 16px;
+  background: var(--bg);
+  border-radius: 8px;
+}
+.scores strong {
+  margin: 0;
+  font-size: 24px;
+}
+.pathRow {
+  border-bottom: 1px solid var(--line);
+  padding: 6px;
+}
+.pathRow button.plain {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pathRow > div {
+  color: var(--blue);
+  padding: 10px 0;
+}
+@media (max-width: 640px) {
+  .scores {
+    grid-template-columns: 1fr 1fr;
+  }
+  .toolbar select {
+    width: 100%;
+  }
+  .toolbar,
+  .graphKey {
+    padding: 12px;
+  }
+  .legend.graphKey {
+    gap: 10px;
+  }
+}
